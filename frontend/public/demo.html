@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX jQuery Demo</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background: #5a99dc;
+        }
+
+        .box {
+            border: 1px solid #000;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            background: #fff;
+        }
+
+        h1 { text-align: center; color: #fff; }
+
+        input {
+            display: block;
+            margin: 10px 0;
+            padding: 5px;
+            border: 1px solid #000;
+        }
+
+        button {
+            background: #eee;
+            border: 1px solid #000;
+            padding: 5px 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        h1,
+        h3 {
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Minimalist AJAX Demo</h1>
+
+    <!-- Login -->
+    <div id="loginBox" class="box">
+        <h3>Login</h3>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- App -->
+    <div id="appBox" class="box" style="display:none;">
+        <button onclick="logout()">Logout</button>
+        <h3>Add Book</h3>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="num" placeholder="Number">
+        <button onclick="add()">Add Book</button>
+
+        <h3>My Books</h3>
+        <div id="list"></div>
+    </div>
+
+    <script>
+        const API = "http://localhost:5000/api";
+
+        function login() {
+            $.ajax({
+                url: API + "/auth/login",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({ username: $('#user').val(), password: $('#pass').val() }),
+                success: function (res) {
+                    localStorage.setItem('token', res.token);
+                    init();
+                },
+                error: function () { alert("Failed"); }
+            });
+        }
+
+        function add() {
+            $.ajax({
+                url: API + "/books",
+                type: "POST",
+                headers: { "Authorization": localStorage.getItem('token') },
+                contentType: "application/json",
+                data: JSON.stringify({ name: $('#name').val(), number: $('#num').val() }),
+                success: function () { fetch(); $('#name, #num').val(''); },
+                error: function () { alert("Error"); }
+            });
+        }
+
+        function fetch() {
+            $.ajax({
+                url: API + "/books",
+                type: "GET",
+                headers: { "Authorization": localStorage.getItem('token') },
+                success: function (data) {
+                    $('#list').html(data.map(b => `<p>${b.name} - ${b.number}</p>`).join(''));
+                }
+            });
+        }
+
+        function logout() { localStorage.removeItem('token'); location.reload(); }
+
+        function init() {
+            if (localStorage.getItem('token')) {
+                $('#loginBox').hide();
+                $('#appBox').show();
+                fetch();
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

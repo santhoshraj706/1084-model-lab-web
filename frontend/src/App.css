@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+:root{
+  --primary:#24b400;
+  --bg:#b5cb8c;
+  --border:#e5e7eb;
+}
+
+*{
+  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+  font-family:'Inter', sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:#111827;
+  line-height:1.5;
+  padding:20px;
+}
+
+.container {
+  max-width:500px;
+  margin:0 auto;
+}
+
+nav,
+.book-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav h1 {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+.auth-box,
+.book-form,
+.book-list {
+  background: #fff;
+  padding: 24px;
+  border: 1px solid var(--border);
+  
+  margin-bottom: 20px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  width: 100%;
+}
+button {
+  padding: 10px 20px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+.edit-btn,
+nav button,
+.cancel-btn {
+  background: #fff;
+  color: #374151;
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+*th {
+  text-align: left;
+  background: white;
+  padding: 12px;
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .book-form {
+    flex-direction: column;
+  }
+}
